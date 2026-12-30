@@ -33,6 +33,6 @@ Verified from Proxmox CT configuration/runtime snapshot. This is a point-in-time
 ## Notes
 
 - LAN: `192.168.0.0/24`, Proxmox bridge `vmbr0`, router `192.168.0.1`; Pi-hole is DNS-only.
-- TrueNAS media is mounted on Proxmox and passed to Jellyfin. Jellyfin transcodes use `/vault`. Home Assistant runs in Docker.
+- Media lives on the local `vault` ZFS pool and is passed to Jellyfin. Jellyfin transcodes use `/vault`. Home Assistant runs in Docker.
 - Local ZFS mirror: two 12 TB disks connected via native SATA.
 - Terraform module names, VMIDs, IPs, and service identities elsewhere in this repo are not authoritative for the live host. Reconcile them separately before applying Terraform.

@@ -9,7 +9,7 @@ Terraform and Ansible configuration for a Proxmox homelab. **The configuration i
 
 - Proxmox node: `piyushmehta`; LAN: `192.168.0.0/24`, bridge `vmbr0`, router `192.168.0.1`.
 - Pi-hole (`192.168.0.23`) provides DNS only.
-- Caddy is the reverse proxy. TrueNAS supplies mounted media; Jellyfin uses `/vault` for transcodes.
+- Caddy is the reverse proxy. Media lives on the local `vault` ZFS pool; Jellyfin uses `/vault` for transcodes.
 - Local ZFS mirror: 2 × 12 TB disks connected via native SATA.
 - Live Proxmox inventory: 23 listed containers (16 running, 7 stopped); IPs and states can change.
 
@@ -25,7 +25,7 @@ Download the HTML and open it locally for zoom, search, source references, light
 
 - **Access:** the router connects the LAN to `vmbr0`. Clients use Pi-hole for DNS and Caddy for reverse-proxy requests; WireGuard provides a separate tunnel network.
 - **Services:** all 23 containers include their CTIDs and recorded addresses. Running applications and stopped containers have separate groups; unknown DHCP addresses remain explicit.
-- **Storage:** TrueNAS media passes through Proxmox to Jellyfin, which uses `/vault` for transcodes. The local 2 × 12 TB ZFS mirror is shown separately because its relationship to those mounts is undocumented.
+- **Storage:** the local `vault` ZFS mirror (2 × 12 TB disks) holds the media and app data and backs Jellyfin's `/vault` transcodes; there is no separate NAS.
 - **Automation:** GitHub Actions validates configuration and supports manual Terraform deployment on a self-hosted runner, followed by optional Ansible configuration. These declarations differ from the runtime inventory.
 
 Arrows show documented network, storage, and automation paths. Groups express placement and inventory state, not inferred application dependencies. Exact Caddy upstreams, public exposure, storage mount protocol, and the live monitoring stack are not recorded.
