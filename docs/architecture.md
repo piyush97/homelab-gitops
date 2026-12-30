@@ -12,7 +12,7 @@ This page describes the **verified live layout**, not a promise that Terraform m
 
 ## Storage and media
 
-- TrueNAS media is mounted on Proxmox and passed to Jellyfin.
+- Media lives on the local `vault` ZFS pool (mounted at `/mnt/pve/truenas-media` for historical reasons) and is passed to Jellyfin.
 - Jellyfin transcodes use `/vault`.
 - The local ZFS mirror uses two 12 TB disks on native SATA.
 
@@ -23,7 +23,7 @@ This page describes the **verified live layout**, not a promise that Terraform m
 | Qdrant | 100 | `192.168.0.76` | Running |
 | Home Assistant | 101 | `192.168.0.132` | Running in Docker |
 | WireGuard | 103 | `192.168.0.217` | Running; tunnel `10.0.0.1/24` |
-| Jellyfin | 104 | `192.168.0.33` | Running; TrueNAS media mounts |
+| Jellyfin | 104 | `192.168.0.33` | Running; /vault media mounts |
 | Pi-hole | 105 | `192.168.0.23` | Running; DNS only |
 | Trilium | 106 | `192.168.0.106` | Running |
 | Hermes Agent | 107 | `192.168.0.136` | Running |
